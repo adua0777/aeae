@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0510] antialiased font-sans text-gray-200;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  
+  .glass-emerald {
+    @apply bg-emerald-500/5 backdrop-blur-md border border-emerald-500/20;
+  }
+
+  .glow-hover {
+    @apply hover:shadow-[0_0_25px_rgba(16,185,129,0.25)] hover:border-emerald-500/40 transition-all duration-300;
+  }
+
+  .glow-purple-hover {
+    @apply hover:shadow-[0_0_25px_rgba(139,92,246,0.25)] hover:border-purple-500/40 transition-all duration-300;
+  }
+
+  .excel-table {
+    @apply w-full border-collapse text-sm font-mono;
+  }
+
+  .excel-th {
+    @apply bg-[#1a1025] border border-emerald-500/20 p-2 text-left text-emerald-400 font-bold sticky top-0 z-10;
+  }
+
+  .excel-td {
+    @apply border border-emerald-500/10 p-2 text-gray-300 hover:bg-emerald-500/5 transition-colors;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0510;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1025;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
